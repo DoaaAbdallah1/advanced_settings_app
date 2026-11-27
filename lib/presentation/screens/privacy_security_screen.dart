@@ -46,11 +46,13 @@ class PrivacySecurityScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(radius),
                     ),
                     child: Icon(
-                     Icons.shield_rounded,
+                      Icons.shield_rounded,
                       color: Theme.of(context).colorScheme.primary,
                     ),
                   ),
-
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(radius),
+                  ),
                   subtitle: Text(l.t(d.privacyPublic ? 'visible' : 'onlyMe')),
                   value: d.privacyPublic,
                   onChanged: (v) => c.update(d.copyWith(privacyPublic: v)),
@@ -75,6 +77,9 @@ class PrivacySecurityScreen extends StatelessWidget {
                   title: Text(
                     l.t('biometric'),
                     style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(radius),
                   ),
                   subtitle: Text(l.t('basic')),
                   value: d.biometric,

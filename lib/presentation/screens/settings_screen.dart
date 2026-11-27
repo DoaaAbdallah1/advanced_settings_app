@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/localization/app_localizations.dart';
+import '../../domain/models/app_settings.dart';
 import '../../presentation/controllers/settings_controller.dart';
 import '../widgets/review_bar.dart';
 import '../widgets/section_label.dart';
@@ -21,6 +22,13 @@ class SettingsScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final c = context.watch<SettingsController>();
     final d = c.draft;
+
+    final radius = switch (d.uiStyle) {
+      UiStyle.rounded => 22.0,
+      UiStyle.soft => 14.0,
+      UiStyle.crisp => 8.0,
+    };
+
     final appearanceSummary =
         '${_palette(l, d.palette.name)} · ${l.t(d.textScale.name == 'normal'
             ? 'default'
@@ -51,13 +59,22 @@ class SettingsScreen extends StatelessWidget {
                   horizontal: 18,
                   vertical: 8,
                 ),
-                secondary: const Icon(Icons.dark_mode_outlined),
+                secondary: Icon(
+                  d.darkMode
+                      ? Icons.dark_mode_rounded
+                      : Icons.light_mode_rounded,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
                 title: Text(
                   l.t('dark'),
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
                 subtitle: Text(l.t('darkHint')),
                 value: d.darkMode,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(radius),
+                ),
+                overlayColor: WidgetStateProperty.all(Colors.transparent),
                 onChanged: (v) => c.update(d.copyWith(darkMode: v)),
               ),
             ),
