@@ -2,6 +2,10 @@
 
 A standalone Flutter application demonstrating a flexible settings experience with live previews, customizable appearance, multilingual support, local persistence, and a review-before-save workflow.
 
+## App Demo
+
+[▶ Watch Advanced Settings App Demo](https://github.com/user-attachments/assets/146f2183-b21b-46ef-9eb6-68cef65b95d2)
+
 ## Features
 
 - Draft settings with live previews.
@@ -73,4 +77,3 @@ The repository implementation is isolated behind domain contracts, allowing the 
 
 - [Provider](https://pub.dev/packages/provider)
 - [SharedPreferences](https://pub.dev/packages/shared_preferences)
-
